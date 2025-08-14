@@ -66,7 +66,7 @@ def tur_bazli_film_oner(tercih_turleri, haric_tut_film_idleri, limit=5):
         params = {
             "api_key": TMDB_API_KEY,
             "with_genres": ",".join([str(id_map.get(tur, "")) for tur in tercih_turleri if id_map.get(tur)]),
-            "sort_by": "popularity.desc", # Popülerliğe göre sırala
+            "sort_by": "popularity.desc", 
             "language": "tr-TR",
             "page": page
         }
@@ -86,7 +86,7 @@ def tur_bazli_film_oner(tercih_turleri, haric_tut_film_idleri, limit=5):
             print(f"Hata: Film önerileri çekilirken bağlantı sorunu: {e}")
             break
             
-    return onerilen_filmler[:limit] # Limiti aşmamak için kes
+    return onerilen_filmler[:limit] 
 
 
 id_map = {
@@ -96,7 +96,7 @@ id_map = {
     "TV Filmi": 10770, "Gerilim": 53, "Savaş": 10752, "Western": 37
 }
 
-# --- Ana Program Akışı ---
+
 if __name__ == "__main__":
     print("🎬 Film Önericiye Hoş Geldiniz! 🎬")
     
@@ -114,7 +114,7 @@ if __name__ == "__main__":
             continue
             
         print("\nBulunan filmler:")
-        for i, film in enumerate(bulunan_filmler[:5]): # İlk 5 filmi göster
+        for i, film in enumerate(bulunan_filmler[:5]): 
             print(f"{i+1}. {film['baslik']} ({film['yil']})")
 
         secim = input("Hangi filmi seçiyorsunuz? (Sıra numarasını girin): ").strip()
